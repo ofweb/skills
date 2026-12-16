@@ -7,10 +7,9 @@ description: Preserve agreed feature behaviour in a Feature Brief as Shape devel
 
 Shape owns one Feature Brief for each substantial feature. The brief records
 useful behavioural understanding that survives discussion. It is working memory
-while Draft and the behavioural contract from Ready onward. Writing the
-brief does not drive the discussion. Design may correct non-material wording
-or links, with those changes included in Design acceptance. Material changes
-return to Shape through the status rules below.
+while Draft and the behavioural contract while Ready. Writing the brief does
+not drive the discussion. Material changes to a Ready brief return to Shape
+through the status rules below.
 
 ## Create and locate
 
@@ -88,32 +87,10 @@ item boundaries and durable relationships.
 
 ## Status changes
 
-Keep one `Status` field near the title. Use these values:
-
-| Status | Meaning |
-| --- | --- |
-| Draft | Shape in progress. |
-| Ready | Shape accepted, ready for Design. |
-| Designed | Design accepted. |
-| Implemented | Implementation complete and checks pass. |
-| Reviewed | Independent Review complete. |
-| Accepted | Feature accepted as finished. |
-
-Create a brief as Draft. Do not present a Draft brief as accepted behaviour.
-Shape owns the readiness review and acceptance request. Set Ready only after
-explicit user agreement.
-This document skill does not start Design after approval. Ready briefs that
-are not selected remain available for later work.
-
-Design sets Designed after the user accepts the Design. Implement sets
-Implemented after implementation is complete and required checks pass.
-Review sets Reviewed after independent checks, specialist coverage, and the
-review report are complete. Reviewed may still have findings for Acceptance.
-Acceptance reports its recommendation, findings, and unresolved decisions
-without changing the brief. A subsequent workflow sets Accepted after the user
-accepts the feature. Report any unresolved contract violations or evidence gaps
-before requesting that decision. Update the same brief for authorized status
-changes.
+Keep `Status: Draft` or `Status: Ready` near the title. Create a brief as
+Draft. Do not present a Draft brief as accepted behaviour. Shape owns the
+readiness review and acceptance request. Set Ready only after explicit user
+agreement. Ready briefs remain available for later implementation.
 
 If later evidence requires a material change to behaviour, scope, stories, or
 acceptance criteria, return it to Shape. Propose the behaviour and explain why.
@@ -145,9 +122,9 @@ superseded wording instead of retaining a discussion history.
 
 Ready requires one coherent vertical slice, agreed behaviour and boundaries,
 acceptance coverage, intentional scope and non-goals, and linked shared
-decisions. Design must be able to proceed without making product decisions.
-No open question may materially change the feature. A safely deferred
-assumption must leave the feature contract clear.
+decisions. Implementation must be able to proceed without making product
+decisions. No open question may materially change the feature. A safely
+deferred assumption must leave the feature contract clear.
 
 Do not include internal APIs, modules, schemas, classes, libraries,
 implementation plans, test code, copied shared rules, or speculative future

@@ -28,12 +28,11 @@ LIMITS = {
     "context": 5000,
     "context_entry": 80,
     "feature_brief": 1000,
-    "acceptance_report": 800,
     "pdr": 500,
     "adr": 700,
 }
 REQUIRED = ("Goal", "Stories and acceptance", "Scope", "Non-goals")
-STATUSES = ("Draft", "Ready", "Designed", "Implemented", "Reviewed", "Accepted")
+STATUSES = ("Draft", "Ready")
 NAMED_SECTIONS = set(REQUIRED) | {
     "Feature-wide constraints and acceptance",
     "Related records",
@@ -467,8 +466,6 @@ def check_other_sizes(docs: list[Document], findings: list[Finding]) -> None:
             check_size(doc, findings, LIMITS["pdr"], "PDR")
         elif re.fullmatch(r"\.workflow/decisions/adr/[^/]+\.md", path):
             check_size(doc, findings, LIMITS["adr"], "ADR")
-        elif re.fullmatch(r"\.workflow/features/[^/]+/acceptance-[^/]+\.md", path):
-            check_size(doc, findings, LIMITS["acceptance_report"], "Acceptance Report")
 
 
 def check_markdown(

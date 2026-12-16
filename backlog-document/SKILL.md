@@ -58,7 +58,7 @@ The status describes whether Direction is sufficiently settled for Shape:
 
 `Ready for Shape` does not commit the work to delivery or mean that Direction
 is complete. New evidence can return an item to `Needs Direction`. A Feature
-Brief link shows its relationship to later stages. The link does not set the
+Brief link shows its relationship to Shape. The link does not set the
 status by itself.
 
 When an existing item uses `Unclear`, `Framed`, or `Understood`, review whether
@@ -76,7 +76,7 @@ decides whether to retain it and when it is Ready for Shape.
 Do not use the Backlog for open Direction questions, research tasks, architecture
 tasks, or internal engineering work without its own observable outcome. Keep
 refactors, helper work, module changes, migrations, and implementation steps
-within the owning feature's later Design or Implementation. Return a possible
+within the owning feature's later implementation. Return a possible
 separate technical capability to Direction for discussion.
 
 Keep feature behaviour in Feature Briefs. Do not copy their requirements,
