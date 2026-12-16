@@ -1,12 +1,12 @@
 ---
 name: shape
-description: Discuss agreed project work with the user to shape observable feature behaviour and boundaries before Design.
+description: Discuss agreed project work with the user to shape observable feature behaviour and boundaries before implementation.
 ---
 
 # Shape
 
 Shape is an iterative design discussion about work that belongs in the project.
-Its purpose is shared understanding of observable behaviour before Design.
+Its purpose is shared understanding of observable behaviour before implementation.
 The brief records what survives that discussion. The user names the item or
 related work to shape.
 
@@ -74,8 +74,8 @@ question sequence. State scope and non-goals as understanding improves.
 
 Prefer the smallest coherent feature with an independently observable outcome.
 Do not invent an actor or story to make internal engineering work appear to be a
-feature. Keep implementation work within the owning feature's later Design or
-Implementation. If technical work may be a separate project capability, return
+feature. Keep implementation work within the owning feature's later implementation.
+If technical work may be a separate project capability, return
 it to Direction to decide. Do not use Shape to choose internal APIs, modules,
 data structures, libraries, implementation plans, or test code.
 
@@ -112,20 +112,19 @@ Use the document skills to record durable knowledge:
 Keep unresolved end-state questions in Direction. The document skills own
 record creation, maintenance, links, and status mechanics.
 
-## Decide readiness for Design
+## Decide readiness
 
 Review the brief with `feature-brief-document` to confirm that behaviour is
-settled and Design can proceed without making product decisions. Resolve
-material concerns with the user before proposing Ready.
+settled and implementation can proceed without making product decisions.
+Resolve material concerns with the user before proposing Ready.
 
 Present the reviewed brief and explicitly ask the user to approve or change
 its proposed Ready status. Only after the user agrees, use
 `feature-brief-document` to mark it Ready. Complete sections or a passed
 checklist do not make a brief Ready.
 
-Continue within Shape after acceptance. Stop before Design and use the session
-boundary instructions for its handoff. Select no more than one Ready brief as
-the next Design input. Do not send a Draft brief to Design to resolve a product
+Continue within Shape after acceptance unless the user finishes the session.
+Do not treat a Draft brief as ready for implementation to resolve a product
 question. A Shape session may end with only Backlog or Draft brief progress.
 
 ## Session boundaries
@@ -135,11 +134,9 @@ discussion across normal turns, including turns after document updates. Do not
 interrupt those turns with document reports, lint output, readiness checklists,
 workflow bookkeeping, `/clear`, or next-step prompts.
 
-Give an end-of-step report only when the user finishes Shape, requests Design,
-agrees that a brief is Ready and transitions, or a context reset is useful.
-Then state what changed, what remains open, and the status of affected briefs.
+Give an end-of-step report only when the user finishes Shape, agrees that a
+brief is Ready and wraps up, or a context reset is useful. Then state what
+changed, what remains open, and the status of affected briefs.
 
-When a Ready brief is selected, name Design and its feature ID. Give a Design
-handoff only for a Ready brief. Suggest `/clear` and a copyable prompt only
-when a context reset is useful. If repository changes remain before Design,
-tell the user about Design's clean-tree entry gate.
+When a brief is Ready and the user is moving on, name its feature ID and path.
+Suggest `/clear` and a copyable prompt only when a context reset is useful.

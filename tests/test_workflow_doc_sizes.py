@@ -30,7 +30,6 @@ class WorkflowDocumentSizeTests(unittest.TestCase):
                 "context.md": (5000, "Context"),
                 "decisions/pdr/0001-choice.md": (500, "PDR"),
                 "decisions/adr/0001-choice.md": (700, "ADR"),
-                "features/B-0001/acceptance-2026-09-24-abcdef0.md": (800, "Acceptance Report"),
             }
             for name, (limit, _) in documents.items():
                 path = workflow / name

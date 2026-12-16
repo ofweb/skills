@@ -1,11 +1,11 @@
 ---
 name: adr-document
-description: Create or revise an architectural decision record when Shape or Design settles a durable architectural trade-off.
+description: Create or revise an architectural decision record when Shape or later technical work settles a durable architectural trade-off.
 ---
 
 # Architecture decision record
 
-An ADR preserves an applicable architectural choice and its rationale. Shape may create one only when architecture must be settled for feature feasibility, observable behaviour, or boundaries. Design may create one for a durable choice in implementation structure. Implementation returns new architectural questions to Design.
+An ADR preserves an applicable architectural choice and its rationale. Shape may create one when architecture must be settled for feature feasibility, observable behaviour, or boundaries. Use one during later technical work for a durable choice in implementation structure.
 
 ## Decide if a record is needed
 
