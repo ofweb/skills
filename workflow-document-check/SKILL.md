@@ -14,7 +14,10 @@ warnings or no findings.
 
 The checker uses `markdown-it-py` to parse Markdown and an anchor plugin
 to find heading IDs. It checks local links, Feature Brief structure,
-backlog relationships, and all existing hard word limits. Read
+backlog relationships, and word limits in `.workflow` Markdown files. A
+project using GitHub Issues needs no local Backlog or brief files. The
+checker does not fetch issues or verify their contents. Use `backlog-document`
+and `feature-brief-document` to check issue descriptions directly. Read
 [rules.md](references/rules.md) when a finding needs interpretation.
 
 A Draft Feature Brief must have valid structure and links. Missing

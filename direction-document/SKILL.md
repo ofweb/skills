@@ -5,10 +5,15 @@ description: Create or revise the main Direction document and optional topic doc
 
 # Direction document
 
-The Direction documents hold the project's current intended end state. The main
-document synthesizes every topic. Optional topic documents hold detail for a
-coherent part of that destination. They are authoritative about the destination,
-not accepted feature behaviour or implementation.
+Write `.workflow/direction.md` for a fresh agent who has never seen the
+Backlog. Explain what the project is, who it serves, why it exists, and what
+it should become. Give the agent enough context to judge whether proposed
+work fits the long-term plan. Keep this guidance in Git even when features
+move to GitHub Issues.
+
+The main document synthesizes every topic. Optional topic documents hold
+detail for a coherent part of the intended end state. Shape owns accepted
+feature behaviour.
 
 Direction maintains `.workflow/direction.md` and optional files at
 `.workflow/direction/<topic>.md` with the user. Use a short, stable, lowercase
@@ -42,9 +47,10 @@ Current summary of this topic. Link to its topic document when one exists.
 ```
 
 State the overall goal, the mature user or system experience, long-term
-capabilities, and shared boundaries. Keep Goal and Intended end state in the
-main document. Represent every current topic in its Intended end state section,
-including topics with their own file. Omit Boundaries and tensions or Open
+capabilities, and shared boundaries. Explain which principles guide future
+choices and what the project deliberately excludes. Keep Goal and Intended
+end state in the main document. Summarize every topic under Intended end
+state, including topics with their own file. Omit Boundaries and tensions or Open
 questions when empty. State unresolved end-state questions and tensions
 precisely. Link PDRs, References entries, or research needed to understand a
 statement.
@@ -87,9 +93,10 @@ material when that improves the document set. Link to canonical material and
 compress wording without losing meaning. Do not use these files as a history
 log.
 
-Link related Backlog items, PDRs, Context terms, References, or research when
-those links help a fresh reader. Keep one canonical home for each conclusion.
-A Backlog item or Feature Brief may link directly to the topic document that covers its scope.
+Link related PDRs, Context terms, References, or research when those links
+help a fresh reader. Keep Direction understandable after every current
+feature ships. Link from Backlog items and briefs to the Direction topic
+that explains why the feature belongs.
 
 Invoke `concise-prose` before writing or revising Direction. Apply its
 principles and run `prose-check` as described there. Install

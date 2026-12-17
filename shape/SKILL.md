@@ -12,15 +12,19 @@ related work to shape.
 
 ## Orient and bound the work
 
-Find the existing Backlog item for the work the user named. If none exists,
-return the work to Direction to decide whether it belongs in the intended end
-state. If its status is `Needs Direction`, identify its unresolved question in
-Direction and return to that discussion. Return any other status besides `Ready
-for Shape` to Direction for review. Do not start a Feature Brief until this
-prerequisite holds.
+Read `.workflow/direction.md` and relevant topics for the project's purpose
+and long-term goals. Use `backlog-document` to find the named feature in
+the project's Backlog. In GitHub Issues, read the open feature issue and
+any brief in its description. Check the proposed outcome against Direction
+even when the user provides an issue directly.
 
-Read the relevant `.workflow/direction.md` sections, linked topic documents, the
-Ready item, existing briefs, and decisions. Inspect repository behaviour before
+If no item exists, return the work to Direction to decide whether it belongs
+in the intended end state. For `Needs Direction`, identify the unresolved
+question in Direction and return to that discussion. Return any other
+Backlog status besides `Ready for Shape` to Direction for review. Do not
+start a Feature Brief until this prerequisite holds.
+
+Read related briefs and decisions. Inspect repository behaviour before
 relying on claims about the current system. Investigate prior art when it can
 change behaviour or feature boundaries. Read only context relevant to the active
 question.
@@ -97,7 +101,7 @@ unsettled until that workflow resolves it; do not silently change it.
 
 ## Preserve results
 
-Use the document skills to record durable knowledge:
+Use the document skills to separate working agreements from durable knowledge:
 
 - `feature-brief-document`: agreed feature behaviour, boundaries, and open
   feature questions.
@@ -109,8 +113,10 @@ Use the document skills to record durable knowledge:
 - `adr-document`: architectural choices that must be settled for feasibility,
   observable behaviour, or feature boundaries.
 
-Keep unresolved end-state questions in Direction. The document skills own
-record creation, maintenance, links, and status mechanics.
+Keep unresolved end-state questions in Direction. Record decisions that must
+survive delivery outside the temporary brief. In GitHub Issues, update the
+same issue description as understanding changes. Keep the Backlog status
+separate from the brief's Draft or Ready status.
 
 ## Decide readiness
 
@@ -138,5 +144,7 @@ Give an end-of-step report only when the user finishes Shape, agrees that a
 brief is Ready and wraps up, or a context reset is useful. Then state what
 changed, what remains open, and the status of affected briefs.
 
-When a brief is Ready and the user is moving on, name its feature ID and path.
+When a brief is Ready and the user is moving on, give its ID and file path
+or issue URL. Keep it available for implementation. After delivery, use
+`backlog-document` to retire the feature when no work remains.
 Suggest `/clear` and a copyable prompt only when a context reset is useful.

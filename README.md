@@ -2,6 +2,23 @@
 
 Workflow, document, and prose skills for Direction and Shape in Silt.
 
+## Where work lives
+
+Start with `.workflow/direction.md`. It tells a fresh agent what the project
+is for and where it should go. Direction, References, Context, and decision
+records stay in Git throughout the project.
+
+| Feature lifecycle | Markdown (default) | GitHub Issues |
+| --- | --- | --- |
+| Direction retains a feature | Entry in `.workflow/backlog.md` | Open feature issue |
+| Shape records agreed behaviour | `.workflow/features/<id>/brief.md` | Feature Brief in the same issue description |
+| Delivery leaves no work outstanding | Delete the entry and brief | Close the issue |
+
+When the project outgrows one file, ask `backlog-document` to move outstanding
+features and their briefs to GitHub Issues. The project chooses when to switch.
+After migration, `.workflow/github-issues` points to the issue tracker. Agents
+use it instead of maintaining a second Backlog in Git.
+
 ## Install for Silt
 
 Silt discovers skills from `<repo>/.silt/skills`, `<repo>/.agents/skills`, and
@@ -54,8 +71,8 @@ Pass `--help` to `./install.py` for all options (`--target`, `--bin-dir`,
 | [direction](direction/SKILL.md) | Discuss where a project should go and develop vague ideas before Shape. |
 | [shape](shape/SKILL.md) | Shape observable feature behaviour and boundaries before implementation. |
 | [direction-document](direction-document/SKILL.md) | Maintain `.workflow/direction.md` and topic documents. |
-| [backlog-document](backlog-document/SKILL.md) | Maintain future features and readiness in `.workflow/backlog.md`. |
-| [feature-brief-document](feature-brief-document/SKILL.md) | Maintain Feature Briefs under `.workflow/features/<id>/brief.md`. |
+| [backlog-document](backlog-document/SKILL.md) | Maintain future features and readiness in Markdown or GitHub Issues. |
+| [feature-brief-document](feature-brief-document/SKILL.md) | Maintain a working Feature Brief in a file or its feature issue. |
 | [context-document](context-document/SKILL.md) | Record agreed project-specific terms in `.workflow/context.md`. |
 | [pdr-document](pdr-document/SKILL.md) | Record durable product decisions under `.workflow/decisions/pdr/`. |
 | [adr-document](adr-document/SKILL.md) | Record durable architectural trade-offs under `.workflow/decisions/adr/`. |
