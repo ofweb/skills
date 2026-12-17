@@ -12,8 +12,10 @@ future work. Documents are durable memory of the discussion, not its goal.
 
 ## Orient
 
-Read `.workflow/direction.md`, relevant linked topic documents, and related
-Backlog items when they exist. Follow related PDRs, Context entries,
+Start with `.workflow/direction.md` and relevant linked topics. Use the
+project's purpose, principles, and long-term goals to judge whether proposed
+work belongs. Use `backlog-document` to locate related items in Markdown or
+GitHub Issues. Follow related PDRs, Context entries,
 References, research, Feature Briefs, or code only when they can affect the
 current question. If a canonical file is absent, check for an existing copy
 elsewhere before creating it. Do not create a duplicate or migrate a file in
@@ -26,8 +28,9 @@ user to supply the first example or design question.
 
 On a new project, explore the idea until there is enough shared understanding
 to state a useful initial intended end state. Then create
-`.workflow/direction.md` through `direction-document` and initialize
-`.workflow/backlog.md` through `backlog-document`, even if empty.
+`.workflow/direction.md` through `direction-document` and initialize the
+Backlog through `backlog-document`. Start in Markdown by default. Leave the
+choice to move features to GitHub Issues to the user.
 
 ## Explore and refine
 
@@ -92,10 +95,10 @@ Place each durable result in one home:
   synthesis current across topics.
 - Future feature with an observable outcome that the user and model agree is
   worth retaining: Backlog, through `backlog-document`. Understand its place in
-  the intended end state
-  before adding it. Keep unresolved end-state questions in Direction and link
-  to them from `Needs Direction` items. Do not add research, architecture, or
-  internal engineering tasks as separate Backlog items.
+  the intended end state before adding it. Keep unresolved end-state questions
+  in Direction and link to them from `Needs Direction` items. Do not add
+  research, architecture, or internal engineering tasks as separate Backlog
+  items.
 - Durable product or behavioural decision: PDR, through `pdr-document`.
 - Stable project term: Context, through `context-document`.
 - External source with durable project value and its context: References,

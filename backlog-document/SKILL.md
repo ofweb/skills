@@ -1,29 +1,35 @@
 ---
 name: backlog-document
-description: Record agreed future features and their readiness for Shape in the shared Backlog at .workflow/backlog.md.
+description: Maintain agreed future features and their readiness for Shape in Markdown or GitHub Issues. Move the Backlog and working briefs to Issues on request.
 ---
 
 # Backlog
 
 The Backlog retains feature-level future work that the user and model agree is
 worth doing. Each item has a path toward Shape and an observable outcome.
-The file at `.workflow/backlog.md` is authoritative about retained work and
-durable relationships, not accepted feature behaviour or work order.
+Keep one authoritative Backlog for outstanding features. It records their
+value, readiness for Shape, and relationships. Shape owns feature behaviour.
 
-Create the file with `# Backlog` during initial Direction setup, even when no
-items exist yet.
+## Locate the Backlog
 
-If the canonical file is absent, check for an existing Backlog elsewhere. Do
-not create a duplicate or migrate an existing file in this skill. Present the
-found path and required canonical destination. Recommend a separate migration
-to keep one authoritative Backlog. Ask the user to approve starting that
-migration or request changes. Keep this file operation blocked until the
-migration is complete.
+Check `.workflow/github-issues` first. When present, it contains the project's
+issue tracker URL, such as `https://github.com/owner/repo/issues`. Use that
+tracker even if no feature issues are open. If the marker conflicts with
+local work, points to an unclear destination, or access fails, report the
+problem and resolve it with the user before writing. Never fall back to a
+second Backlog.
 
-## Item format
+Otherwise use `.workflow/backlog.md`. If absent, check for an existing Backlog
+elsewhere before creating one. If you find one, show its location and agree
+on a migration with the user first. On a new project, create the file with
+`# Backlog` during initial Direction setup, even when empty. The presence
+of a GitHub remote or unrelated issues does not select GitHub Issues.
 
-Use one section per item. Assign a stable `B-0001` style ID with the next unused
-number. Keep the ID when the title or status changes.
+## Markdown
+
+Use one section per item. Assign a stable `B-0001` style ID with the next
+unused number. Check Git history to avoid reusing deleted IDs. Keep the ID
+when the title or status changes.
 
 ```markdown
 # Backlog
@@ -37,14 +43,34 @@ number. Keep the ID when the title or status changes.
 - Relationships: Durable dependency, order, overlap, or group, when relevant.
 ```
 
-Select exactly one status. Omit an optional line when it has no value.
+When a Feature Brief exists, link `features/<item-id>/brief.md` once.
+
+## GitHub Issues
+
+Use one open issue per retained feature. Use the feature title as the issue
+title and the issue URL as its stable identity. Find existing work before
+creating an issue. Identify workflow items by the `Backlog status` field in
+the description. Leave unrelated issues and pull requests alone.
+
+```markdown
+- Backlog status: Needs Direction
+- Value: Why this work is worth doing.
+- Direction: [Relevant topic](https://github.com/owner/repo/blob/main/.workflow/direction/topic.md)
+- Relationships: Links to related issues, when relevant.
+```
+
+Use the actual repository and branch for document links. Shape adds the
+Feature Brief below these fields in the same description. Read the current
+description before editing. Preserve the brief and unrelated content.
+Keep current agreements in the description so readers need no comment history.
+
+## Readiness and relationships
+
+Select exactly one Backlog status. Omit an optional line when it has no value.
 For `Needs Direction`, link to the Direction material that holds the unresolved
 question. For `Ready for Shape`, keep the Direction link when it gives useful
 context. Link a Direction topic document when it explains the item's source
 more precisely than the main document. Do not copy the question into the Backlog.
-
-When a Feature Brief exists, link `features/<item-id>/brief.md`. The item ID is
-an identity, not a priority or delivery order.
 
 Record only durable dependencies or sequence constraints. Do not record a
 transient priority order or the user's active Shape selection.
@@ -57,9 +83,8 @@ The status describes whether Direction is sufficiently settled for Shape:
 | Ready for Shape | Direction is sufficiently settled for this work to enter Shape. |
 
 `Ready for Shape` does not commit the work to delivery or mean that Direction
-is complete. New evidence can return an item to `Needs Direction`. A Feature
-Brief link shows its relationship to Shape. The link does not set the
-status by itself.
+is complete. New evidence can return an item to `Needs Direction`. Neither
+the brief's status nor an issue's open state sets readiness for Shape.
 
 When an existing item uses `Unclear`, `Framed`, or `Understood`, review whether
 the work still merits a Backlog item. Set its new status from its current
@@ -79,28 +104,53 @@ refactors, helper work, module changes, migrations, and implementation steps
 within the owning feature's later implementation. Return a possible
 separate technical capability to Direction for discussion.
 
-Keep feature behaviour in Feature Briefs. Do not copy their requirements,
-stories, acceptance criteria, implementation plans, or discussion transcripts
-into an item. For a `Ready for Shape` item, use `feature-brief-document` to
-create a Draft when useful behavioural understanding needs a durable home.
+Keep feature behaviour in the Feature Brief. Do not repeat it in the Backlog
+fields. For a `Ready for Shape` item, use `feature-brief-document` to record
+useful behavioural understanding as a Draft.
+
+## Move to GitHub Issues
+
+Switch only when the user chooses to move the Backlog and confirms the
+destination. A size limit alone never triggers migration. Keep Direction,
+References, Context, and decision records in Git.
+
+1. Inventory outstanding items, their briefs, and links to them. Check access
+   and confirm that the destination audience may see the content.
+2. Match each item to an existing issue or create one. Keep its original ID
+   in a `Backlog ID` field so a retry can find it. Preserve value, readiness,
+   and the full brief with its own status. Do not create missing briefs.
+3. Update issue relationships and replace local links with GitHub URLs.
+   Read back each issue and verify its content and links. If any transfer
+   fails, report partial progress and keep Markdown authoritative. Resume
+   from the existing issues.
+4. After verification, update incoming links in repository documents, write
+   the tracker URL to `.workflow/github-issues`, and remove the migrated
+   Backlog and brief files in one change. Keep no local copies or issue
+   index. Check the remaining workflow files.
 
 ## Maintenance
 
 Shape may update existing items when their agreed boundaries or relationships
-change. Update affected links when an item is replaced or removed. Delete items
-that are no longer plausible work, including delivered items with no remaining
-work. Merge or replace duplicate items. Do not create an archive for removed
-items; Git preserves history.
+change. Keep partially delivered work open. When delivery leaves no work or
+the user drops a feature, first preserve lasting decisions and terms in their
+own records. Update affected links and relationships.
+
+- Markdown: delete the item and its brief together. Keep the Backlog file
+  even when empty. Git preserves history.
+- GitHub Issues: close delivered features as completed and dropped features
+  as not planned. Leave the description intact as history.
 
 ## Size and validation
 
-Aim for 20–50 words per item. The hard limit is 80 words per item and 1,800
-words for the whole file. Near a limit, first remove stale, duplicate, or
-overly detailed items. Move feature behaviour to Feature Briefs. Remove stale
-links and repeated explanations. The limits are guardrails, not size targets.
+Aim for 20–50 words in the Backlog fields, with an 80-word hard limit.
+Count the Feature Brief separately. The 1,800-word limit applies only to
+`.workflow/backlog.md`. Remove stale or duplicate entries and repeated
+detail first. If genuine work still exceeds the limit, discuss moving to
+Issues rather than discarding it.
 
 Invoke `concise-prose` before writing or revising the Backlog. Apply its
-principles and run `prose-check` as described there. Install
-`workflow-document-check` alongside this skill and use it after the edit.
-Prune or restructure after a hard-limit failure. Check that every item has a
-stable ID, one status, and a clear reason to retain the work.
+principles and run `prose-check` as described there. Use
+`workflow-document-check` after local workflow edits. For issues, check
+authored prose on stdin and verify the saved state, fields, links, and word
+limits directly. Check that every item has a stable identity, one Backlog
+status, and a clear reason to retain the work.

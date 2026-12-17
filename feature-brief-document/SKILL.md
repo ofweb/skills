@@ -1,15 +1,14 @@
 ---
 name: feature-brief-document
-description: Preserve agreed feature behaviour in a Feature Brief as Shape develops enough understanding to record it.
+description: Record agreed feature behaviour in a temporary Feature Brief in Markdown or the feature's GitHub issue.
 ---
 
 # Feature Brief document
 
-Shape owns one Feature Brief for each substantial feature. The brief records
-useful behavioural understanding that survives discussion. It is working memory
-while Draft and the behavioural contract while Ready. Writing the brief does
-not drive the discussion. Material changes to a Ready brief return to Shape
-through the status rules below.
+Shape owns one working brief for each substantial feature. It is working
+memory while Draft and the behavioural contract for implementation while
+Ready. Keep knowledge needed beyond delivery in the project's Markdown
+records. Material changes to a Ready brief return to Shape.
 
 ## Create and locate
 
@@ -18,28 +17,29 @@ preserve. Do not create one merely because Shape has started. Keep material
 agreements and open questions in the brief rather than separate Shape notes,
 context dumps, or handoff documents.
 
-Require an existing Backlog item with `Status: Ready for Shape`. If no item
-exists, return the work to Direction. If its status is `Needs Direction`, return
-to the unresolved question in Direction. Return any other status besides `Ready
-for Shape` to Direction for review. Do not create or promote an item from this
-skill.
+Use `backlog-document` to locate the existing item and check its Backlog
+status. If no item exists, return the work to Direction. If its status is
+`Needs Direction`, return to the unresolved question in Direction. Return
+any other status besides `Ready for Shape` to Direction for review. Do not
+create or promote an item from this skill.
 
 If a prerequisite requires a Direction decision, explain the missing decision
 and recommend a next step there. Ask the user to approve or change that step.
 Keep brief creation blocked until the Backlog item is Ready for Shape.
 
 Read the Ready item, nearby briefs, and applicable main or topic Direction,
-Context, PDR, and ADR material. Use the item's stable ID as the feature ID.
-Store the brief at `.workflow/features/<feature-id>/brief.md`, such as
-`.workflow/features/B-0001/brief.md`. Link it from the Backlog item through
-`backlog-document`.
+Context, PDR, and ADR material. Check for an existing brief before creating
+one. If you find a conflicting copy, resolve its location with the user
+before editing. Use `backlog-document` for a move to GitHub Issues.
 
-Before creating the file, check whether a brief for the feature exists elsewhere.
-Do not create a duplicate or migrate it in this skill. If a migration is needed,
-present the found path and required canonical destination. Recommend a separate
-migration to keep one authoritative Feature Brief. Ask the user to approve
-starting it or request changes. Keep this brief operation blocked until the
-migration is complete.
+- Markdown: use the item's stable ID as the feature ID. Store the brief at
+  `.workflow/features/<feature-id>/brief.md` and link it from the Backlog
+  item through `backlog-document`.
+- GitHub Issues: edit the existing open issue description below the Backlog
+  fields. Use `# Feature Brief` instead of repeating the issue title. The
+  issue URL identifies the feature, so omit `Feature ID` for new issues.
+  Preserve migrated IDs. Use full URLs for repository documents and related
+  issues. Never create a separate file, issue, or comment for the brief.
 
 ## Structure
 
@@ -84,6 +84,14 @@ an edit.
 
 When the feature contract changes, use `backlog-document` to update affected
 item boundaries and durable relationships.
+
+In an issue, read the latest description before editing. Preserve the
+Backlog fields and other contributors' content. The brief's `Status` and
+the item's `Backlog status` answer different questions.
+
+After delivery, use `backlog-document` to retire the feature when no work
+remains. Delete the local brief with its entry or close the issue. A Ready
+brief alone does not mean the feature shipped.
 
 ## Status changes
 
@@ -138,7 +146,9 @@ and implementation detail. Question whether separate features are hidden in
 the brief. Split unrelated behaviour and update the Backlog relationship.
 
 Invoke `concise-prose` before writing or revising the Feature Brief. Apply its
-principles and run `prose-check` as described there. Install
-`workflow-document-check` alongside this skill and run it after edits. Check
-status, feature identity, and links after edits. Check story coverage, criterion
-trace, and unresolved material questions when reviewing readiness.
+principles and run `prose-check` as described there. Run
+`workflow-document-check` after local workflow edits. For an issue, pass
+authored prose to `prose-check` on stdin. Read back the saved description
+and check its sections, word limit, and preserved Backlog fields directly.
+Check status, feature identity, and links in either format. Review story
+coverage, criterion trace, and unresolved material questions before Ready.
